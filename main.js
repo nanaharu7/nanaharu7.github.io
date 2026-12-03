@@ -85,7 +85,8 @@ document.querySelectorAll(".work").forEach((button) => {
     if (work.link) {
       const a = document.createElement("a");
       a.href = work.link;
-      a.textContent = "GitHub →";
+      // リンク先の名前（link_label）がなければ GitHub とみなす
+      a.textContent = `${work.link_label ?? "GitHub"} →`;
       foot.append(a);
     } else {
       foot.textContent = work.note;

@@ -30,6 +30,7 @@ hero:
 # - image / image_alt: 画像のファイルと、その説明（なければ行ごと消す）
 # - detail_image / detail_image_alt: 詳細だけに出す画像と、その説明（なければ一覧と同じ画像を出す）
 # - link: GitHubなどのリンク（なければ note に書いた文字を出す）
+# - link_label: リンクの文字（GitHub 以外へのリンクのときだけ書く。例: BOOTH）
 # - case: 詳細に出すケーススタディ（なければ行ごと消す）
 #     problem: どんな困りごとがあったか
 #     points: 工夫したこと。title（見出し）と text（説明）を1組ずつ
@@ -111,6 +112,28 @@ works:
     detail_image_alt: 「それぞれの画面を、同じ場所で一緒に。」という見出しと、AnchorViewの設定画面（再生・一時停止、全画面の切り替え、表示倍率、正面に配置）
     note: Demo coming soon
 
+  - id: marumaker
+    title: Marumaker
+    kind: Web Tool
+    summary: 複数の画像を、同じ縦横比・同じ角丸でまとめて切り抜くツール
+    text: 画像を決まった縦横比でトリミングし、四隅を丸く切り抜いてPNGで書き出すブラウザツール。複数枚をまとめて読み込み、同じ設定で一括で書き出せます。インストール不要で、画像は外部に送信されません。オンラインTRPGツール「ココフォリア」の前景づくりなどに使えます。
+    stack: HTML / JavaScript / Canvas
+    image: img/marumaker.png
+    image_alt: Marumakerの画面。プリセットの選択欄と、読み込んだ3枚の画像の一覧、角丸で切り抜く範囲のプレビュー
+    detail_image: img/marumaker-ad.png
+    detail_image_alt: 「1枚ずつの調整から、まとめてそろう仕上がりへ。」という見出しと、Marumakerの画面（読み込んだ画像の一覧と、角丸で切り抜く範囲のプレビュー）
+    link: https://nanaharu7.booth.pm/items/9290450
+    link_label: BOOTH
+    case:
+      problem: オンラインセッションで使う前景の画像は、縦横比をそろえ、角を丸めてから使うことがよくあります。画像編集ソフトで1枚ずつ加工すると手間がかかり、仕上がりも少しずつずれてしまいます。何枚あっても、一度の操作で同じように加工できることを目標にしました。
+      points:
+        - title: 何枚でも、同じ仕上がりに
+          text: 縦横比・角丸・書き出しサイズは全部の画像で共通にし、画像ごとに変えるのは切り抜く位置と拡大率だけにしました。まとめて読み込んで、一括で書き出せます。
+        - title: 画像を外に出さない
+          text: 1つのHTMLファイルだけで動き、画像はブラウザの中で処理します。公開前のイラストも、Webサービスにアップロードせずに加工できます。
+        - title: 設定を配れる
+          text: よく使う設定をプリセットとして保存し、JSONファイルで書き出せます。シナリオや素材に同梱すれば、受け取った人も同じ設定で加工できます。
+
   - id: sodefuri
     title: sodefuri
     kind: iOS App
@@ -142,6 +165,9 @@ profile:
     - label: GitHub
       account: nanaharu7
       url: https://github.com/nanaharu7
+    - label: BOOTH
+      account: nanaharu7
+      url: https://nanaharu7.booth.pm/
     # XとnoteはまだSNSとして動かしていないので外している。使い始めたら、行頭の「# 」を消して戻す
     # - label: X
     #   account: "@_nanaharu7"
