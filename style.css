@@ -1,34 +1,58 @@
 :root {
-  /* 台紙（方眼）・その上に置く紙・紙の上のカード */
-  --desk: #f1ece3;
-  --paper: #fbf8f2;
-  --paper-warm: #f4efe6;
-  --ink: #6b5644;
-  --reading: #4f4640;
-  --muted: #9b8f82;
-  --accent: #a88f74;
-  --line: rgb(107 86 68 / 0.14);
-  /* 方眼紙の罫線（細い線と、5マスごとの少し濃い線） */
-  --grid: rgb(150 122 92 / 0.09);
-  --grid-major: rgb(150 122 92 / 0.15);
+  /* ノートの紙（生成り）に青インク。--band は方眼を引く帯、--paper-warm は入力欄などの面 */
+  --paper: #fbf9f3;
+  --band: #f4f1e8;
+  --paper-warm: #f3f1e9;
+  --ink: #232b40;
+  --reading: #3c4357;
+  --muted: #868b99;
+  --accent: #3a5ba0;
+  --line: rgb(35 43 64 / 0.12);
+  /* 方眼の線 */
+  --grid: rgb(58 91 160 / 0.07);
+  /* ノートの罫線・見出しに引く蛍光ペン・写真を留めるマスキングテープ・付箋の色 */
+  --rule: rgb(58 91 160 / 0.2);
+  --marker: rgb(246 222 102 / 0.65);
+  --tape-1: rgb(150 205 230 / 0.75);
+  --tape-2: rgb(243 224 128 / 0.8);
+  --tape-3: rgb(244 182 196 / 0.75);
+  --note-1: #fbf1b8;
+  --note-2: #dcecf6;
+  --note-3: #f8dfe5;
+  --note-4: #e2f0dc;
+  --shadow: rgb(35 43 64 / 0.16);
   --display: "Outfit", "Zen Maru Gothic", sans-serif;
   --body: "Zen Maru Gothic", sans-serif;
+  /* 手書きの文字（Adobe Fonts の TA-恋心）。読み込めないときは本文の書体で出す */
+  --hand: "ta-koigokoro", "Zen Maru Gothic", sans-serif;
   --bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   --smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* 中身の最大幅と、左の見出しの列の幅 */
+  --width: 1280px;
+  --head: 240px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --desk: #1f1b18;
-    --paper: #2a2521;
-    --paper-warm: #322c27;
-    --ink: #dccbb6;
-    --reading: #cfc4b8;
-    --muted: #9b8f82;
-    --accent: #c2a98c;
-    --line: rgb(255 255 255 / 0.08);
-    --grid: rgb(255 255 255 / 0.03);
-    --grid-major: rgb(255 255 255 / 0.05);
+    --paper: #1a1d26;
+    --band: #20242f;
+    --paper-warm: #262b37;
+    --ink: #eceef4;
+    --reading: #cdd1dc;
+    --muted: #8e93a3;
+    --accent: #93acdf;
+    --line: rgb(255 255 255 / 0.1);
+    --grid: rgb(147 172 223 / 0.06);
+    --rule: rgb(147 172 223 / 0.16);
+    --marker: rgb(246 222 102 / 0.3);
+    --tape-1: rgb(150 205 230 / 0.45);
+    --tape-2: rgb(243 224 128 / 0.45);
+    --tape-3: rgb(244 182 196 / 0.45);
+    --note-1: #3a3725;
+    --note-2: #253442;
+    --note-3: #3d2b32;
+    --note-4: #2a3828;
+    --shadow: rgb(0 0 0 / 0.4);
   }
 }
 
@@ -40,17 +64,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 64px;
 }
 
 body {
   margin: 0;
-  background-color: var(--desk);
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background: var(--paper);
   color: var(--reading);
   font-family: var(--body);
   font-size: 15px;
@@ -63,18 +82,13 @@ a {
   color: inherit;
 }
 
-/* 方眼の台紙の上に置く紙 */
-.sheet {
-  width: min(1120px, calc(100% - 48px));
-  margin-inline: auto;
-  border-radius: 32px;
-  background: var(--paper);
-  box-shadow: 0 1px 2px rgb(80 60 40 / 0.06), 0 24px 60px -36px rgb(80 60 40 / 0.3);
-}
-
-.container {
-  margin-top: 88px;
-  padding: 0 56px clamp(72px, 10vw, 120px);
+/* 横幅いっぱいに敷く帯。方眼ノートのような薄いマス目を引く */
+.band {
+  background-color: var(--band);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* ヘッダー（スクロールすると背景がつく） */
@@ -88,14 +102,14 @@ a {
 
 .top.scrolled {
   padding: 12px 0;
-  background: color-mix(in srgb, var(--desk) 94%, transparent);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
   box-shadow: 0 1px 0 var(--line);
 }
 
 .top-inner {
-  max-width: 1080px;
+  max-width: var(--width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -149,13 +163,13 @@ a {
   width: 100%;
 }
 
-/* ヒーロー */
+/* ヒーロー。横幅いっぱいのノートの紙面の真ん中に、キャッチコピーを書く。罫線は上下の2重線だけ */
 .hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(72px, 9vw, 112px) 0 clamp(24px, 4vw, 48px);
+  display: grid;
+  place-items: center;
+  min-height: min(92vh, 880px);
+  padding: 120px 24px 80px;
   text-align: center;
 }
 
@@ -180,12 +194,33 @@ a {
   color: var(--muted);
 }
 
+/* 上はヘッダーのすぐ下、下は紙面の下端に引く2重線 */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero::before {
+  top: 84px;
+}
+
+.hero::after {
+  bottom: 0;
+}
+
 .catch {
   margin: 0;
-  font-size: clamp(28px, 5vw, 54px);
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: 0.04em;
+  font-family: var(--hand);
+  font-size: clamp(30px, 4.6vw, 54px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
   color: var(--ink);
 }
 
@@ -195,13 +230,6 @@ a {
 
 .pc-only {
   display: inline;
-}
-
-.cta {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 40px;
 }
 
 .button {
@@ -226,54 +254,64 @@ a {
   color: var(--paper);
 }
 
-.button.outline {
-  background: transparent;
-  color: var(--ink);
-}
-
-.button.outline:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
 
 
 
-/* セクション */
+/* セクション。左に見出し、右に中身の2列 */
 .section {
-  padding: clamp(72px, 10vw, 120px) 0 0;
+  padding: clamp(72px, 9vw, 112px) 0;
 }
 
+.section-inner {
+  display: grid;
+  grid-template-columns: var(--head) 1fr;
+  gap: 0 48px;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section-body {
+  min-width: 0;
+}
+
+/* 見出しを上、中身を下に積む（横幅いっぱいを使いたいセクション用） */
+.stack .section-inner {
+  grid-template-columns: 1fr;
+}
+
+.stack .heading {
+  margin-bottom: 48px;
+}
+
+/* 見出し。手書きの日本語に蛍光ペンを引き、下に英語を小さく添える */
 .heading {
-  margin: 0 0 56px;
-  font-family: var(--display);
-  font-size: clamp(36px, 4.4vw, 52px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  text-align: center;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.heading span {
+.heading-ja {
+  padding: 0 0.15em;
+  font-family: var(--hand);
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
+}
+
+.heading-en {
   display: block;
-  margin-top: 10px;
-  font-family: var(--body);
+  margin-top: 12px;
+  font-family: var(--display);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--muted);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-
-.sub {
-  margin: 72px 0 24px;
-  font-family: var(--display);
-  font-size: 28px;
-  font-weight: 600;
-  text-align: center;
-  color: var(--ink);
-}
 
 /* 作品（上に画像、下に説明） */
 .works {
@@ -282,37 +320,70 @@ a {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 32px;
+  gap: 64px 40px;
 }
 
 .work {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--paper-warm);
+  border: 0;
+  background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform var(--smooth), box-shadow var(--smooth);
+  transition: transform var(--smooth);
 }
 
 .work:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -18px rgb(0 0 0 / 0.3);
 }
 
-/* 図やスクリーンショットは明るい配色なので、ダークモードでも背景は明るいままにする */
+/* 写真を留めるマスキングテープ。色と傾きは1枚ずつ変える */
+.work::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -14px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background: var(--tape-1);
+  transform: rotate(-3deg);
+}
+
+.works li:nth-child(3n + 2) .work::before {
+  background: var(--tape-2);
+  transform: rotate(2deg);
+}
+
+.works li:nth-child(3n) .work::before {
+  background: var(--tape-3);
+  transform: rotate(-1deg);
+}
+
+/* 図やスクリーンショットは明るい配色なので、ダークモードでも白いふちと背景は明るいままにする */
 .thumb {
   display: block;
   aspect-ratio: 18 / 11;
   overflow: hidden;
-  background: #f4efe6;
+  border: 7px solid #fff;
+  background: #f4f2ec;
+  box-shadow: 0 1px 3px var(--shadow), 0 8px 18px -8px var(--shadow);
+  transform: rotate(-1.2deg);
+}
+
+.works li:nth-child(3n + 2) .thumb {
+  transform: rotate(0.9deg);
+}
+
+.works li:nth-child(3n) .thumb {
+  transform: rotate(-0.4deg);
 }
 
 .thumb img {
@@ -333,14 +404,14 @@ a {
   font-family: var(--display);
   font-size: 13px;
   letter-spacing: 0.1em;
-  color: #ab9f92;
+  color: #8f95a5;
 }
 
 .work-body {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 4px 12px;
-  padding: 20px 24px 26px;
+  padding: 22px 4px 0;
 }
 
 .no {
@@ -384,19 +455,31 @@ a {
 /* プロフィール */
 .profile {
   display: flex;
-  align-items: center;
-  gap: clamp(32px, 5vw, 64px);
-  max-width: 860px;
-  margin: 0 auto;
+  align-items: flex-start;
+  gap: clamp(32px, 4vw, 48px);
 }
 
 .frame {
+  position: relative;
   flex: none;
   width: clamp(160px, 18vw, 220px);
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--paper-warm);
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px var(--shadow), 0 8px 18px -8px var(--shadow);
+  transform: rotate(-2deg);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: 50%;
+  width: 76px;
+  height: 22px;
+  margin-left: -38px;
+  background: var(--tape-2);
+  transform: rotate(3deg);
 }
 
 /* 枠の高さに頼らず、画像自身で正方形を保つ（ブラウザによって縦横比が崩れるのを防ぐ） */
@@ -405,14 +488,14 @@ a {
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
   object-fit: cover;
 }
 
 .name {
   margin: 0 0 12px;
-  font-size: 22px;
-  font-weight: 700;
+  font-family: var(--hand);
+  font-size: 30px;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -469,17 +552,33 @@ a {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 28px;
 }
 
+/* 4色の付箋を、少しずつ傾けて貼る */
 .services li {
   display: grid;
   align-content: start;
   gap: 8px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--paper-warm);
+  padding: 24px 26px 28px;
+  background: var(--note-1);
+  box-shadow: 0 1px 2px var(--shadow), 0 10px 16px -12px var(--shadow);
+  transform: rotate(-0.8deg);
+}
+
+.services li:nth-child(4n + 2) {
+  background: var(--note-2);
+  transform: rotate(0.6deg);
+}
+
+.services li:nth-child(4n + 3) {
+  background: var(--note-3);
+  transform: rotate(0.5deg);
+}
+
+.services li:nth-child(4n) {
+  background: var(--note-4);
+  transform: rotate(-0.4deg);
 }
 
 .services b {
@@ -496,12 +595,10 @@ a {
 /* お問い合わせ */
 .contact-lead {
   margin: 0 0 32px;
-  text-align: center;
 }
 
 .contact-form {
   max-width: 560px;
-  margin: 0 auto;
   display: grid;
   gap: 18px;
 }
@@ -572,7 +669,7 @@ a {
 }
 
 .contact-form .button {
-  justify-self: center;
+  justify-self: start;
   min-width: 200px;
   cursor: pointer;
 }
@@ -585,7 +682,6 @@ a {
 .form-status {
   min-height: 1.8em;
   margin: 0;
-  text-align: center;
   font-size: 14px;
 }
 
@@ -596,6 +692,7 @@ a {
 
 .footer {
   padding: 40px 24px;
+  border-top: 1px solid var(--line);
   text-align: center;
   font-family: var(--display);
   font-size: 13px;
@@ -622,12 +719,12 @@ a {
   border: 0;
   border-radius: 20px;
   background: var(--paper);
-  box-shadow: 0 20px 40px -16px rgb(60 45 30 / 0.35);
+  box-shadow: 0 20px 40px -16px rgb(35 43 64 / 0.35);
   color: var(--reading);
 }
 
 .detail::backdrop {
-  background: rgb(60 45 30 / 0.3);
+  background: rgb(35 43 64 / 0.35);
 }
 
 .detail-image {
@@ -636,7 +733,7 @@ a {
   margin: -28px -28px 20px;
   aspect-ratio: 18 / 11;
   object-fit: cover;
-  background: #f4efe6;
+  background: #f4f2ec;
 }
 
 /* 詳細だけの画像は比率がまちまちなので、切り取らずにそのまま出す */
@@ -741,6 +838,17 @@ a {
   color: var(--paper);
 }
 
+/* 幅が狭いときは、見出しを上・中身を下の1列にする */
+@media (max-width: 900px) {
+  .section-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .heading {
+    margin-bottom: 36px;
+  }
+}
+
 @media (max-width: 760px) {
   body {
     font-size: 14px;
@@ -762,34 +870,26 @@ a {
     font-size: 15px;
   }
 
-  .sheet {
-    width: calc(100% - 20px);
-    border-radius: 20px;
-  }
-
   .hero {
-    padding: 56px 0 16px;
+    min-height: 76svh;
+    padding: 100px 16px 64px;
   }
 
   .pc-only {
     display: none;
   }
 
-  .cta {
-    flex-direction: column;
-    align-items: stretch;
-    max-width: 280px;
-    margin-inline: auto;
+  .section-inner {
+    padding: 0 16px;
   }
 
-  .container {
-    margin-top: 72px;
-    padding: 0 16px 72px;
+  .heading-ja {
+    font-size: 26px;
   }
 
   .works {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 48px;
   }
 
   .profile {
