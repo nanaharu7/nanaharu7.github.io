@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+  <!-- コラージュ用の切り抜き：明るい配色のエディタに書いたコード -->
+  <rect width="360" height="220" fill="#fbf8f1"/>
+  <rect width="360" height="30" fill="#e3d6c4"/>
+  <rect x="12" y="8" width="84" height="22" rx="5" fill="#fbf8f1"/>
+  <rect x="24" y="16" width="56" height="6" rx="3" fill="#a88f74"/>
+  <rect x="0" y="30" width="34" height="190" fill="#f4efe6"/>
+  <g fill="#d8cfc2">
+    <rect x="12" y="46" width="10" height="5" rx="2.5"/><rect x="12" y="66" width="10" height="5" rx="2.5"/><rect x="12" y="86" width="10" height="5" rx="2.5"/><rect x="12" y="106" width="10" height="5" rx="2.5"/><rect x="12" y="126" width="10" height="5" rx="2.5"/><rect x="12" y="146" width="10" height="5" rx="2.5"/><rect x="12" y="166" width="10" height="5" rx="2.5"/><rect x="12" y="186" width="10" height="5" rx="2.5"/>
+  </g>
+  <g>
+    <rect x="48" y="45" width="44" height="7" rx="3.5" fill="#c98f7a"/><rect x="98" y="45" width="70" height="7" rx="3.5" fill="#6b5644"/><rect x="174" y="45" width="20" height="7" rx="3.5" fill="#a88f74"/>
+    <rect x="64" y="65" width="34" height="7" rx="3.5" fill="#c98f7a"/><rect x="104" y="65" width="56" height="7" rx="3.5" fill="#6b5644"/><rect x="166" y="65" width="80" height="7" rx="3.5" fill="#8f8a6b"/>
+    <rect x="64" y="85" width="26" height="7" rx="3.5" fill="#c98f7a"/><rect x="96" y="85" width="90" height="7" rx="3.5" fill="#cbb48a"/>
+    <rect x="80" y="105" width="64" height="7" rx="3.5" fill="#6b5644"/><rect x="150" y="105" width="46" height="7" rx="3.5" fill="#a88f74"/><rect x="202" y="105" width="60" height="7" rx="3.5" fill="#8f8a6b"/>
+    <rect x="80" y="125" width="110" height="7" rx="3.5" fill="#cdbfa9"/>
+    <rect x="64" y="145" width="14" height="7" rx="3.5" fill="#a88f74"/>
+    <rect x="64" y="165" width="40" height="7" rx="3.5" fill="#c98f7a"/><rect x="110" y="165" width="52" height="7" rx="3.5" fill="#6b5644"/>
+    <rect x="48" y="185" width="14" height="7" rx="3.5" fill="#a88f74"/>
+    <rect x="70" y="182" width="2" height="13" fill="#6b5644"/>
+  </g>
+</svg>

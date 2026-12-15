@@ -8,12 +8,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ c.hero.name_en }} | {{ c.hero.name_ja }}</title>
-  <meta name="description" content="{{ c.hero.lead | last | escape }}">
+  <meta name="description" content="{{ c.hero.lead | join: "" | escape }}">
   <!-- URLをSNSに貼ったときのカード表示 -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nanaharu7.github.io/">
   <meta property="og:title" content="{{ c.hero.name_en }} | {{ c.hero.name_ja }}">
-  <meta property="og:description" content="{{ c.hero.lead | last | escape }}">
+  <meta property="og:description" content="{{ c.hero.lead | join: "" | escape }}">
   <meta property="og:image" content="https://nanaharu7.github.io/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +34,34 @@
   {%- endif %}
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <!-- 検索エンジン向けに、名前・SNSを機械が読める形で伝える（画面には出ない） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://nanaharu7.github.io/#website",
+        "url": "https://nanaharu7.github.io/",
+        "name": {{ c.hero.name_en | jsonify }},
+        "alternateName": {{ c.hero.name_ja | jsonify }},
+        "inLanguage": "ja",
+        "publisher": { "@id": "https://nanaharu7.github.io/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://nanaharu7.github.io/#person",
+        "name": {{ c.profile.name | jsonify }},
+        "alternateName": {{ c.profile.name_en | jsonify }},
+        "url": "https://nanaharu7.github.io/",
+        "description": {{ c.hero.lead | join: "" | jsonify }}
+        {%- if c.profile.sns.size > 0 %},
+        "sameAs": [{% for s in c.profile.sns %}{{ s.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+        {%- endif %}
+      }
+    ]
+  }
+  </script>
   {%- if jekyll.environment == "production" %}
   <!-- アクセス解析（Google アナリティクス）。手元のプレビューでは計測しない -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TTD12Q122R"></script>
@@ -58,12 +86,27 @@
   </header>
 
   <main>
-    <!-- 上下を2重線で区切ったノートの紙面の真ん中に、キャッチコピーを手書きで書く -->
+    <!-- 上下を2重線で区切ったノートの紙面。左にキャッチコピーを手書きで書き、右に作品の切り抜きと付箋をスクラップブックのように貼る -->
     <section class="hero">
-      <div class="hero-inner">
-        <p class="hero-name">{{ c.hero.name_en }}<span>{{ c.hero.name_ja }}</span></p>
-        <h1 class="catch">{% for line in c.hero.catch %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</h1>
-        <p class="hero-lead">{% for line in c.hero.lead %}{{ line | escape }}{% unless forloop.last %}<br class="pc-only">{% endunless %}{% endfor %}</p>
+      <div class="hero-inner{% if c.hero.collage %} has-collage{% endif %}">
+        <div class="hero-text">
+          <p class="hero-name">{{ c.hero.name_en }}<span>{{ c.hero.name_ja }}</span></p>
+          <h1 class="catch">{% for line in c.hero.catch %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</h1>
+          <p class="hero-lead">{% for line in c.hero.lead %}{{ line | escape }}{% unless forloop.last %}<br class="pc-only">{% endunless %}{% endfor %}</p>
+        </div>
+        {%- if c.hero.collage %}
+        <!-- 飾りなので読み上げない。作ったものの説明は Works に書いてある -->
+        <div class="collage" aria-hidden="true">
+          <span class="scrap scrap-grid"></span>
+          <span class="scrap scrap-ruled"></span>
+          {%- for image in c.hero.collage limit: 5 %}
+          <span class="clip clip-{{ forloop.index }}"><img src="{{ image }}" alt=""></span>
+          {%- endfor %}
+          {%- for tag in c.hero.tags limit: 4 %}
+          <span class="tag tag-{{ forloop.index }}">{{ tag | escape }}</span>
+          {%- endfor %}
+        </div>
+        {%- endif %}
       </div>
     </section>
 
@@ -122,6 +165,9 @@
             <li><b>{{ service.title | escape }}</b><span>{{ service.text | escape }}</span></li>
             {%- endfor %}
           </ul>
+          {%- if c.services_note %}
+          <p class="services-note">{{ c.services_note | escape }}</p>
+          {%- endif %}
         </div>
       </div>
     </section>

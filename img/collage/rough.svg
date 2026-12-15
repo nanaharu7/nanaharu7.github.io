@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220">
+  <!-- コラージュ用の切り抜き：方眼紙に鉛筆で描いた画面のラフ -->
+  <defs>
+    <pattern id="g" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#e6ddd0" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="360" height="220" fill="#fbf8f1"/>
+  <rect width="360" height="220" fill="url(#g)"/>
+  <g fill="none" stroke="#7d7268" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 24c70-2 150 1 222-1 2 50-1 110 1 168-74 2-150-1-222 1-2-56 1-112-1-168Z"/>
+    <path d="M27 42c72 1 148-1 220 0"/>
+    <path d="M42 56c56-1 120 1 190 0 1 18-1 34 0 50-62 1-128-1-190 0-1-16 1-34 0-50Z"/>
+    <path d="M44 58l186 46M44 104l186-46" stroke="#b3a796" stroke-width="1.5"/>
+    <path d="M42 122c16 0 34 1 52 0 1 16-1 34 0 52-18 1-36-1-52 0 0-16 1-36 0-52Z"/>
+    <path d="M110 122c18 1 34-1 52 0 0 18 1 34 0 52-16-1-34 1-52 0 1-18-1-36 0-52Z"/>
+    <path d="M178 122c18-1 36 1 54 0 0 16-1 34 0 52-18 1-36-1-54 0 1-16-1-36 0-52Z"/>
+    <path d="M286 60c14-8 34-4 40 8 6 14-6 28-22 28-18 1-30-14-24-28" stroke="#c98f7a"/>
+    <path d="M280 84c-14 4-26 0-34-6" stroke="#c98f7a"/>
+    <path d="M250 74l-6 4 6 5" stroke="#c98f7a"/>
+    <path d="M292 76c4-3 8 3 12 0s8 3 12 0" stroke="#c98f7a" stroke-width="1.6"/>
+    <path d="M270 140c6-3 10 3 16 0s10 3 16 0 10 3 16 0" stroke-width="1.6"/>
+    <path d="M270 156c6-3 10 3 16 0s10 3 16 0" stroke-width="1.6"/>
+  </g>
+</svg>

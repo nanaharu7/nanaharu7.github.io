@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+  <!-- コラージュ用の切り抜き：使う人から聞いた要望のメモ（吹き出しとチェックリスト） -->
+  <rect width="320" height="240" fill="#fbf6ea"/>
+  <path d="M22 22h150a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H54l-14 12 2-12h-20a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10Z" fill="#f1e8dc"/>
+  <rect x="28" y="36" width="120" height="7" rx="3.5" fill="#cdbfa9"/><rect x="28" y="50" width="86" height="7" rx="3.5" fill="#cdbfa9"/>
+  <path d="M148 88h150a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-20l2 12-14-12H148a10 10 0 0 1-10-10V98a10 10 0 0 1 10-10Z" fill="#e3d6c4"/>
+  <rect x="154" y="100" width="118" height="7" rx="3.5" fill="#a88f74"/><rect x="154" y="114" width="70" height="7" rx="3.5" fill="#a88f74"/>
+  <g fill="none" stroke="#6b5644" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="160" width="14" height="14" rx="3"/><path d="M27 167l4 4 7-9"/>
+    <rect x="24" y="188" width="14" height="14" rx="3"/><path d="M27 195l4 4 7-9"/>
+    <rect x="24" y="216" width="14" height="14" rx="3"/>
+  </g>
+  <rect x="50" y="163" width="130" height="8" rx="4" fill="#cdbfa9"/>
+  <rect x="50" y="191" width="100" height="8" rx="4" fill="#cdbfa9"/>
+  <rect x="50" y="219" width="150" height="8" rx="4" fill="#cdbfa9"/>
+</svg>
