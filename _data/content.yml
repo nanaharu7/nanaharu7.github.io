@@ -190,7 +190,7 @@ works:
 profile:
   name: 七瀬 陽
   name_en: Nanase Haru
-  about: 大学で神経科学を研究しながら、研究や趣味で使えるツールを制作しています。使う人の要望や嗜好にあわせた、オーダーメイドならではの使いやすさを心がけ、プログラミングに詳しくない人でも扱いやすいものを作ることを大切にしています。ときどき、エッセイを書いたり、和歌を詠んだりもしています。
+  about: 大学で神経科学を研究しながら、研究や趣味で使えるツールを制作しています。使う人の要望や嗜好にあわせた、オーダーメイドならではの使いやすさを心がけ、プログラミングに詳しくない人でも扱いやすいものを作ることを大切にしています。また、創作グループ「PentaQuark」では、主にプログラムやWeb制作などを担当しています。ときどき、エッセイを書いたり、和歌を詠んだりもしています。
   sns:
     - label: GitHub
       account: nanaharu7
@@ -198,6 +198,9 @@ profile:
     - label: BOOTH
       account: nanaharu7
       url: https://nanaharu7.booth.pm/
+    - label: PentaQuark
+      account: 創作活動
+      url: https://pentaquark-artworks.github.io/
     # Xは日常用、noteはエッセイ用で仕事とは分けているので、ポートフォリオには載せない。載せるときは、行頭の「# 」を消して戻す
     # - label: X
     #   account: "@_nanaharu7"
