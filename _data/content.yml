@@ -22,7 +22,7 @@ hero:
   # 説明文。PCではこの区切りで改行し、スマホでは続けて表示する
   lead:
     - 個人やチームの活動を支える、
-    - Discordボット・Webアプリ・Webサイトを作ります。
+    - Discordボット・Webアプリなどを作ります。
   # 右側に貼るコラージュの切り抜き画像（img/collage/ に置く。5つまで。なければ行ごと消す）
   # 上から順に、決まった位置に貼る：要望のメモ・画面のラフ・完成した画面・コード・色見本
   # 位置と大きさは style.css の .clip-1 〜 .clip-5 で決めているので、差し替えるときは同じくらいの縦横比の画像にする
@@ -198,7 +198,7 @@ profile:
     - label: BOOTH
       account: nanaharu7
       url: https://nanaharu7.booth.pm/
-    # XとnoteはまだSNSとして動かしていないので外している。使い始めたら、行頭の「# 」を消して戻す
+    # Xは日常用、noteはエッセイ用で仕事とは分けているので、ポートフォリオには載せない。載せるときは、行頭の「# 」を消して戻す
     # - label: X
     #   account: "@_nanaharu7"
     #   url: https://x.com/_nanaharu7
