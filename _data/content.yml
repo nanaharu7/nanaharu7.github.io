@@ -154,7 +154,7 @@ works:
           text: よく使う設定をプリセットとして保存し、JSONファイルで書き出せます。シナリオや素材に同梱すれば、受け取った人も同じ設定で加工できます。
 
   - id: pentaquark-site
-    title: 創作グループのWebサイト
+    title: Webサイト
     kind: Web Site
     summary: 創作グループ「PentaQuark」の公式サイト
     text: 創作グループ「PentaQuark」の公式サイト。お知らせ・作品・メンバーを1ページにまとめています。文章や作品は1つのファイルを書き換えるだけで更新でき、YouTubeやニコニコ動画の作品はサイト上でそのまま再生できます。
@@ -163,6 +163,17 @@ works:
     image_alt: PentaQuarkの公式サイトを、パソコンとスマホで表示した画面。パソコンではトップの写真、スマホでは作品の一覧
     link: https://pentaquark-artworks.github.io/
     link_label: Webサイト
+
+  - id: otomo-to-seikatsu
+    title: おともとせいかつ
+    kind: Web App
+    summary: 毎日の記録で、ペットの「おとも」が育つWebアプリ
+    text: 起きた時刻や、その日にした行動を記録すると、ペットの「おとも」が育つWebアプリ。週ごとのクエストを達成するとチケットがもらえ、ごほうびの時間を延ばすのに使えます。記録はブラウザの中だけに保存され、ファイルに書き出して別の端末に移すこともできます。
+    stack: HTML / JavaScript
+    image: img/otomo-to-seikatsu.webp
+    image_alt: 「おともとせいかつ」の題字と、部屋にいるおとも
+    link: https://nanaharu7.github.io/otomo-to-seikatsu/
+    link_label: Webアプリ
 
   - id: sodefuri
     title: sodefuri
