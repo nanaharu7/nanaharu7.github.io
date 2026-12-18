@@ -175,6 +175,28 @@ works:
     link: https://nanaharu7.github.io/otomo-to-seikatsu/
     link_label: Webアプリ
 
+  - id: mizukuki
+    title: mizukuki
+    kind: Desktop App
+    summary: 縦書きで小説を書き、文庫本の形の PDF にするエディタ
+    text: 縦書きで小説を書くためのエディタ。ルビや傍点は、記法を覚えなくてもボタンで付けられます。表紙・目次・奥付の入った文庫本の形の PDF や、投稿サイトに貼れるテキストに書き出せます。
+    stack: TypeScript / Electron / ProseMirror
+    image: img/mizukuki.webp
+    image_alt: mizukukiのアイコンと「縦書き小説エディタ」の文字、縦書きの本文を見開きで表示したエディタの画面
+    link: https://nanaharu7.booth.pm/items/9422488
+    link_label: BOOTH
+
+  - id: fubako
+    title: fubako
+    kind: Desktop App
+    summary: 同人誌の PDF を本棚に並べて、見開きで読むビューワー
+    text: 同人誌の PDF を本棚に並べて読むためのビューワー。表紙と裏表紙は1枚で、あいだは見開きで表示し、綴じ方向は PDF の指定に合わせます。mizukuki で書き出した PDF も、本棚に自動で並びます。
+    stack: TypeScript / Electron / pdf.js
+    image: img/fubako.webp
+    image_alt: fubakoのアイコンと「PDF を、本のかたちで読む」の文字、縦書きの本を見開きで表示した画面
+    link: https://nanaharu7.booth.pm/items/9422495
+    link_label: BOOTH
+
   - id: sodefuri
     title: sodefuri
     kind: iOS App
